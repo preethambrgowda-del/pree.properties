@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<meta name="theme-color" content="#101b18">
+<title>Pree.properties | Find a place to belong</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--gold:#c9aa70;--line:rgba(255,255,255,.16)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;overflow:hidden !important}
+body{font-family:'DM Sans',Arial,sans-serif;background:#0b1712;color:#fff}
+a{color:inherit;text-decoration:none}button{font:inherit}
+.wrap{width:min(1160px,92%);margin:auto;max-height:100%;display:flex;flex-direction:column;justify-content:center}
+nav{height:68px;position:fixed;z-index:100;inset:0 0 auto;display:flex;align-items:center;justify-content:space-between;padding:0 5%;background:rgba(7,17,12,.95);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.logo{font-size:24px;font-weight:700;letter-spacing:-1px}.logo span{color:var(--gold)}
+.navlinks{display:flex;gap:26px}.navlinks a{font-size:13px;padding:8px 0;border-bottom:2px solid transparent;cursor:pointer}.navlinks a:hover,.navlinks a.active{color:var(--gold);border-color:var(--gold)}
+.menu-toggle{display:none;background:transparent;color:white;border:1px solid var(--line);padding:8px 12px;border-radius:4px}
+.page{display:none;position:fixed;inset:0;width:100%;height:100dvh;padding:78px 0 10px;overflow:hidden;background-position:center;background-size:cover;background-repeat:no-repeat}
+.page.active{display:flex;align-items:center;animation:fade .3s ease both}
+.page .wrap{position:relative;z-index:2}
+.page:before{content:"";position:absolute;inset:0;z-index:1}
+.page:before{background:linear-gradient(90deg,rgba(5,15,10,.62),rgba(5,15,10,.38) 55%,rgba(5,15,10,.18))}
+.page{color:#fff}
+#home{background-image:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=2200&q=90')}
+#properties{background-image:url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=2200&q=90')}
+#services{background-image:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=2200&q=90')}
+#about{background-image:url('https://images.unsplash.com/photo-1625246333195-78d9c38ad449?auto=format&fit=crop&w=2200&q=90')}
+/* LAST PAGE - NEW IMAGE - BLUE SKY + PREMIUM VILLA */
+#contact{background-image:url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=2200&q=90');background-position:center top}
+#contact:before{background:linear-gradient(180deg,rgba(5,15,10,.35) 0%,rgba(5,15,10,.15) 45%,rgba(5,15,10,.05) 100%)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.eyebrow{font-size:11px;letter-spacing:2.5px;text-transform:uppercase;color:var(--gold);font-weight:700;text-shadow:0 1px 6px #000}
+.page-title{font:600 clamp(32px,4.2vw,52px)/1.08 'Playfair Display',Georgia,serif;margin:10px 0 10px;letter-spacing:-.5px;color:#fff;text-shadow:0 2px 12px #000}
+.page-intro{font-size:14px;line-height:1.6;max-width:680px;color:#fff;text-shadow:0 1px 8px #000}
+.btn{display:inline-flex;align-items:center;justify-content:center;margin-top:18px;padding:13px 22px;border:1px solid var(--gold);background:var(--gold);color:#142018;font-size:12px;font-weight:700;letter-spacing:.5px;text-transform:uppercase;border-radius:3px}
+.hero h1{font:600 clamp(52px,7vw,88px)/1.05 'Playfair Display',Georgia,serif;letter-spacing:-1.5px;margin:16px 0;text-shadow:0 2px 16px #000}.hero h1 em{font-style:normal;color:var(--gold)}
+.hero p{max-width:640px;font-size:17px;line-height:1.7;color:#fff;text-shadow:0 1px 8px #000}
+.property-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.property-card{height:148px;position:relative;display:flex;align-items:end;padding:16px;border-radius:10px;overflow:hidden;isolation:isolate;border:1px solid rgba(255,255,255,.4);box-shadow:0 10px 28px rgba(0,0,0,.3)}
+.property-card:before{content:"";position:absolute;inset:0;z-index:-1;background-image:linear-gradient(0deg,rgba(3,13,8,.88),rgba(3,13,8,.05)),var(--photo);background-position:center;background-size:cover}
+.property-card h3{font:600 20px 'Playfair Display',Georgia,serif;color:#fff;margin:0 0 3px;text-shadow:0 2px 8px #000}.property-card p{margin:0;font-size:12px;color:#fff;text-shadow:0 1px 6px #000}
+.offer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.offer,.offer-white{background:rgba(0,0,0,.45);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.35);padding:13px 12px;border-radius:8px;min-height:78px}
+.offer h3,.offer-white h3{font:600 15px 'Playfair Display';margin:0 0 4px;color:#f6dba6;text-shadow:0 1px 6px #000}.offer p,.offer-white p{font-size:11px;line-height:1.45;color:#fff;margin:0;text-shadow:0 1px 6px #000}
+.care-panel,.care-panel-white{margin-top:12px;padding:12px 14px;border:1px solid rgba(201,170,112,.7);background:rgba(0,0,0,.45);backdrop-filter:blur(4px);border-radius:8px}
+.care-panel h3,.care-panel-white h3{font:600 17px 'Playfair Display';color:#f6dba6;margin:0 0 4px;text-shadow:0 1px 6px #000}.care-panel p,.care-panel-white p{font-size:11px;line-height:1.45;color:#fff;margin:0;text-shadow:0 1px 6px #000}
+/* CONTACT - RIGHT UP CORNER */
+#contact.page.active{align-items:flex-start;justify-content:flex-start}
+#contact .wrap{justify-content:flex-start;padding-top:8px}
+.contact-layout{display:flex;justify-content:flex-end;width:100%}
+.contact-right{width:min(480px,100%);text-align:left;display:flex;flex-direction:column;justify-content:flex-start;align-items:flex-start;background:rgba(0,0,0,.38);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);border-radius:14px;padding:20px 22px;box-shadow:0 12px 32px rgba(0,0,0,.30)}
+.contact-right .page-title{color:#fff;text-align:left;font-size:33px;line-height:1.15}
+.contact-right p{color:#fff;font-size:13px;line-height:1.6;text-shadow:0 2px 10px #000;text-align:left}
+.icon-tabs{display:flex;gap:11px;margin-top:16px;justify-content:flex-start}
+.icon-tab{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:.25s;box-shadow:0 6px 18px rgba(0,0,0,.4);border:2px solid #fff;outline:none}
+.icon-tab:hover{transform:translateY(-4px) scale(1.05)}
+.icon-tab svg{width:28px;height:28px;display:block;flex-shrink:0}
+.icon-tab.whatsapp{background:#25D366}
+.icon-tab.instagram{background:linear-gradient(45deg,#feda75,#fa7e1e,#d62976,#962fbf,#4f5bd5)}
+.icon-tab.mail{background:#B8934A}
+.icon-tab.call{background:#17231e}
+.icon-labels{display:flex;gap:11px;margin-top:7px;justify-content:flex-start}.icon-labels span{width:52px;text-align:center;font-size:10px;font-weight:700;color:#fff;letter-spacing:.3px;text-shadow:0 1px 6px #000}
+@media(max-width:650px){
+ nav{height:62px}.menu-toggle{display:block}
+ .navlinks{display:none;position:absolute;top:62px;left:0;right:0;padding:10px 5% 14px;background:rgba(7,17,12,.98);flex-direction:column;gap:2px}.navlinks.open{display:flex}.navlinks a{padding:11px 2px}
+ .page{padding:72px 0 8px}
+ .hero h1{font-size:48px}.hero p{font-size:14px}
+ .page-title{font-size:30px}.page-intro{font-size:12px;line-height:1.5}
+ .property-grid{grid-template-columns:repeat(2,1fr);gap:8px;margin-top:10px}.property-card{height:112px;padding:10px}.property-card h3{font-size:14px}.property-card p{font-size:10px}
+ .offer-grid{grid-template-columns:repeat(2,1fr);gap:7px;margin-top:10px}.offer,.offer-white{min-height:62px;padding:8px 9px}.offer h3,.offer-white h3{font-size:13px}.offer p,.offer-white p{font-size:10px;line-height:1.3}
+ .care-panel,.care-panel-white{padding:9px 10px;margin-top:8px}.care-panel h3,.care-panel-white h3{font-size:15px}.care-panel p,.care-panel-white p{font-size:10px;line-height:1.35}
+ #contact .wrap{padding-top:6px}.contact-right{width:100%;padding:15px}.contact-right .page-title{font-size:26px}.contact-right p{font-size:12px}.icon-tab{width:50px;height:50px}.icon-tab svg{width:24px;height:24px}.icon-labels span{width:50px}
+}
+@media(max-width:380px){.hero h1{font-size:42px}.property-card{height:100px}.offer{padding:7px}.page-title{font-size:27px}}
+</style>
+</head>
+<body>
+<nav>
+ <a class="logo" href="#home" data-page="home">pree<span>.</span>properties</a>
+ <button class="menu-toggle" aria-label="Menu" aria-expanded="false">Menu</button>
+ <div class="navlinks">
+  <a href="#properties" data-page="properties">Properties</a>
+  <a href="#services" data-page="services">What we offer</a>
+  <a href="#about" data-page="about">About</a>
+  <a href="#contact" data-page="contact">Contact</a>
+ </div>
+</nav>
+<main>
+<section class="page dark active" id="home">
+ <div class="wrap"><div class="hero">
+  <div class="eyebrow">Your property journey starts here</div>
+  <h1>Find a place<br>to <em>belong.</em></h1>
+  <p>From your first home to your next investment, discover thoughtfully matched properties in Bengaluru and locations beyond.</p>
+  <a class="btn" href="#properties" data-page="properties">Explore properties</a>
+ </div></div>
+</section>
+<section class="page" id="properties">
+ <div class="wrap">
+  <div class="eyebrow">Explore opportunities</div><h2 class="page-title">Find what fits your next chapter.</h2>
+  <p class="page-intro">Whether you are buying, selling, renting or investing, explore property options across different needs and budgets.</p>
+  <div class="property-grid">
+   <article class="property-card" style="--photo:url('https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?auto=format&fit=crop&w=850&q=85')"><div><h3>Plots and Sites</h3><p>Residential plots and investment sites</p></div></article>
+   <article class="property-card" style="--photo:url('https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=850&q=85')"><div><h3>Flats and Apartments</h3><p>1, 2 and 3 BHK homes</p></div></article>
+   <article class="property-card" style="--photo:url('https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=850&q=85')"><div><h3>Rental Homes</h3><p>1 RK, 1, 2 and 3 BHK</p></div></article>
+   <article class="property-card" style="--photo:url('https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=850&q=85')"><div><h3>Lease Homes</h3><p>Flexible home options</p></div></article>
+   <article class="property-card" style="--photo:url('https://images.unsplash.com/photo-1613490493576-7fde63acd811?auto=format&fit=crop&w=850&q=85')"><div><h3>Villas and Independent Homes</h3><p>Space, privacy and comfort</p></div></article>
+   <article class="property-card" style="--photo:url('https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=850&q=85')"><div><h3>Commercial and Warehouse</h3><p>Business spaces and commercial land</p></div></article>
+  </div>
+  <p class="page-intro" style="margin-top:10px">We also help explore land opportunities in locations outside Bengaluru.</p>
+ </div>
+</section>
+<section class="page" id="services">
+ <div class="wrap">
+  <div class="eyebrow">Property solutions and customer care</div><h2 class="page-title">More than finding a property.</h2>
+  <p class="page-intro">Support from your property search through moving in, home improvements and beyond.</p>
+  <div class="offer-grid">
+   <article class="offer"><h3>Buy and invest</h3><p>Flats, villas, independent houses, plots and land.</p></article>
+   <article class="offer"><h3>Rent and lease</h3><p>1 RK and 1, 2, 3 BHK rental and lease homes.</p></article>
+   <article class="offer"><h3>Commercial spaces</h3><p>Commercial land, business spaces and warehouse requirements.</p></article>
+   <article class="offer"><h3>Home loan guidance</h3><p>Helpful direction on loan-related steps and relevant providers.</p></article>
+   <article class="offer"><h3>Kitchen and tiles</h3><p>Vendor connections for kitchen work, tiles and flooring.</p></article>
+   <article class="offer"><h3>Painting and woodwork</h3><p>Connections for painting, carpentry and woodwork.</p></article>
+   <article class="offer"><h3>Repairs and upgrades</h3><p>Help finding providers for modifications, additions and maintenance.</p></article>
+   <article class="offer"><h3>Personal suggestions</h3><p>Practical suggestions and feedback for your questions and concerns.</p></article>
+  </div>
+  <div class="care-panel"><h3>We are here beyond the handover.</h3><p>Have a small query, need a suggestion or face an issue after moving in? Reach out anytime. We will do our best to guide you and connect you with suitable vendors for kitchen work, tiles, painting, carpentry, repairs and home modifications.</p></div>
+ </div>
+</section>
+<section class="page" id="about">
+ <div class="wrap">
+  <div class="eyebrow">A better way to find property</div><h2 class="page-title">Real estate made more personal.</h2>
+  <p class="page-intro">At Pree.properties, we help connect people with property opportunities that suit their goals, whether that means finding a welcoming rental, buying a family home, choosing a plot for the future or exploring land for business.</p>
+  <div class="offer-grid">
+   <article class="offer-white"><h3>🌾 Agricultural Land</h3><p>Farm land, agricultural plots - clear title, water & road access.</p></article>
+   <article class="offer-white"><h3>🏡 Homes</h3><p>Buy, rent and lease - 1RK, 1, 2, 3 BHK homes for every family.</p></article>
+   <article class="offer-white"><h3>📍 Land</h3><p>Plots and investment options - clear title, best location.</p></article>
+   <article class="offer-white"><h3>🏢 Business</h3><p>Commercial and warehouse needs - land, space & growth.</p></article>
+   <article class="offer-white"><h3>🌿 Beyond Bengaluru</h3><p>Locations outside Bengaluru - farm land & investment.</p></article>
+   <article class="offer-white"><h3>✅ Trusted Process</h3><p>Verified properties, legal documents checked.</p></article>
+   <article class="offer-white"><h3>💰 Best Price</h3><p>Direct deal, no broker tension, transparent pricing.</p></article>
+   <article class="offer-white"><h3>🤝 One Contact</h3><p>One point of contact for all your property needs.</p></article>
+  </div>
+  <div class="care-panel-white"><h3>Our search extends across Bengaluru and beyond.</h3><p>Explore more possibilities with one point of contact. Whether rental, buying or investing - we guide you at every step.</p></div>
+ </div>
+</section>
+<!-- LAST PAGE - RIGHT UP CORNER + NEW IMAGE + ORIGINAL ICONS -->
+<section class="page" id="contact">
+ <div class="wrap">
+  <div class="contact-layout">
+   <div class="contact-right">
+    <div class="eyebrow">Let's find your next place</div>
+    <h2 class="page-title">Your next move begins with a conversation.</h2>
+    <p>Buying, renting, leasing, selling or exploring land? Tell Pree.properties what you have in mind. We will be happy to hear your requirements and help you explore the next step.</p>
+    <p style="margin-top:11px;font-weight:700;color:#fff">Tap any icon below to reach us 👇</p>
+    <div class="icon-tabs">
+      <a class="icon-tab whatsapp" href="https://wa.me/919632427935" target="_blank" rel="noopener" aria-label="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M17.5 14.4c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.47-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.5 0 1.47 1.07 2.89 1.22 3.09.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.7.63.71.23 1.36.17 1.87.11.57-.07 1.76-.72 2.01-1.42.25-.7.25-1.3.17-1.42-.07-.12-.27-.2-.57-.35zM12.05 21.8h-.01a9.87 9.87 0 01-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 01-1.51-5.26c0-5.45 4.44-9.88 9.9-9.88a9.83 9.83 0 019.88 9.89c0 5.45-4.44 9.88-9.89 9.88zm8.42-18.3A11.82 11.82 0 0012.04 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.95L.06 24l6.3-1.65a11.9 11.9 0 005.68 1.45c6.55 0 11.89-5.34 11.89-11.9 0-3.18-1.24-6.16-3.46-8.4z"/></svg>
+      </a>
+      <a class="icon-tab instagram" href="https://www.instagram.com/pree.properties" target="_blank" rel="noopener" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M12 2.2c3.2 0 3.58.01 4.85.07 3.25.15 4.77 1.69 4.92 4.92.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.15 3.23-1.66 4.77-4.92 4.92-1.27.06-1.64.07-4.85.07s-3.58-.01-4.85-.07c-3.26-.15-4.77-1.7-4.92-4.92C2.21 15.58 2.2 15.2 2.2 12s.01-3.58.07-4.85C2.42 3.92 3.94 2.38 7.2 2.27 8.47 2.21 8.8 2.2 12 2.2zM12 0C8.74 0 8.33.01 7.05.07 2.7.27.27 2.69.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.2 4.36 2.62 6.78 6.98 6.98C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c4.35-.2 6.78-2.62 6.98-6.98.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95C23.73 2.7 21.31.27 16.95.07 15.67.01 15.26 0 12 0zm0 5.84A6.16 6.16 0 105.84 12 6.16 6.16 0 0012 5.84zm0 10.15A4 4 0 1116 12a4 4 0 01-4 3.99zm6.4-11.85a1.44 1.44 0 101.44 1.44 1.44 1.44 0 00-1.44-1.44z"/></svg>
+      </a>
+      <a class="icon-tab mail" href="mailto:preethambrgowda@gmail.com?subject=Property%20Enquiry%20-%20Pree.Properties" aria-label="Email">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M1.5 4h21a1 1 0 011 1v14a1 1 0 01-1 1h-21a1 1 0 01-1-1V5a1 1 0 011-1zm11 10.59L2.6 6.9a.5.5 0 01.6-.78L12 12.58l8.8-6.46a.5.5 0 01.6.78L12 14.59z"/></svg>
+      </a>
+      <a class="icon-tab call" href="tel:+919632427935" aria-label="Call">
+        <svg viewBox="0 0 24 24" fill="white"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+      </a>
+    </div>
+    <div class="icon-labels"><span>WhatsApp</span><span>Instagram</span><span>Email</span><span>Call</span></div>
+   </div>
+  </div>
+ </div>
+</section>
+</main>
+<script>
+(() => {
+ const pages=[...document.querySelectorAll('.page')];
+ const links=[...document.querySelectorAll('[data-page]')];
+ const nav=document.querySelector('.navlinks');
+ const menu=document.querySelector('.menu-toggle');
+ function showPage(id){
+  const target=document.getElementById(id);
+  if(!target) return;
+  pages.forEach(p=>p.classList.remove('active'));
+  target.classList.add('active');
+  document.querySelectorAll('.navlinks a').forEach(a=>a.classList.toggle('active',a.dataset.page===id));
+  nav.classList.remove('open');menu.setAttribute('aria-expanded','false');
+  if(location.hash !== '#'+id) history.pushState({page:id},'','#'+id);
+  window.scrollTo(0,0);
+ }
+ links.forEach(a=>a.addEventListener('click',e=>{e.preventDefault();showPage(a.dataset.page);}));
+ menu.addEventListener('click',()=>{const open=nav.classList.toggle('open');menu.setAttribute('aria-expanded',String(open));});
+ window.addEventListener('popstate',()=>showPage(location.hash.slice(1)||'home'));
+ const initial=location.hash.slice(1);if(initial)showPage(initial);
+})();
+</script>
+</body></html>
